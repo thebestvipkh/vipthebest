@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TheOnlyVIP — ប្រព័ន្ធគ្រប់គ្រង V2Box VIP</title>
+    <title>TheOnlyVIP — រីករាយបុណ្យណូអែល 2026</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Kantumruy Pro & Inter -->
@@ -51,6 +51,40 @@
             border-radius: 9999px;
         }
 
+        /* Snowfall Effect for Christmas */
+        #snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #ffffff;
+            user-select: none;
+            opacity: 0.75;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+            animation: snowfall linear infinite;
+        }
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) translateX(25px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
         @keyframes slowFloat {
             0%, 100% { transform: translateY(0px) scale(1); }
             50% { transform: translateY(-5px) scale(1.03); }
@@ -65,10 +99,10 @@
         }
         @keyframes hotBurnGlow {
             0%, 100% {
-                box-shadow: 0 0 14px rgba(249, 115, 22, 0.35), inset 0 0 10px rgba(249, 115, 22, 0.12);
+                box-shadow: 0 0 14px rgba(239, 68, 68, 0.35), inset 0 0 10px rgba(239, 68, 68, 0.12);
             }
             50% {
-                box-shadow: 0 0 26px rgba(249, 115, 22, 0.7), inset 0 0 16px rgba(249, 115, 22, 0.24);
+                box-shadow: 0 0 26px rgba(239, 68, 68, 0.7), inset 0 0 16px rgba(239, 68, 68, 0.24);
             }
         }
         @keyframes badgeFloatMove {
@@ -83,13 +117,13 @@
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
         }
-        @keyframes festivalBoatBob {
-            0%, 100% { transform: translateY(0px) rotate(-2deg); }
-            50% { transform: translateY(-4px) rotate(2deg); }
+        @keyframes xmasTreeSway {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-4px) rotate(3deg); }
         }
-        @keyframes festivalMoonPulse {
-            0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 12px rgba(251, 191, 36, 0.45); }
-            50% { transform: scale(1.08) rotate(8deg); box-shadow: 0 0 22px rgba(251, 191, 36, 0.85); }
+        @keyframes xmasStarPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 10px rgba(251, 191, 36, 0.6); }
+            50% { transform: scale(1.12) rotate(12deg); box-shadow: 0 0 20px rgba(251, 191, 36, 0.95); }
         }
         @keyframes festivalShimmer {
             0% { background-position: 0% 50%; }
@@ -116,11 +150,11 @@
         .animate-holiday-marquee {
             display: inline-flex;
             width: max-content;
-            animation: marqueeRightToLeft 15s linear infinite;
+            animation: marqueeRightToLeft 18s linear infinite;
         }
         .animate-holiday-marquee:hover { animation-play-state: paused; }
-        .animate-festival-boat { animation: festivalBoatBob 2.4s ease-in-out infinite; }
-        .animate-festival-moon { animation: festivalMoonPulse 3.2s ease-in-out infinite; }
+        .animate-festival-boat { animation: xmasTreeSway 2.4s ease-in-out infinite; }
+        .animate-festival-moon { animation: xmasStarPulse 2.8s ease-in-out infinite; }
         .animate-festival-gradient {
             background-size: 200% 200%;
             animation: festivalShimmer 5s ease infinite;
@@ -150,7 +184,10 @@
         }
     </style>
 </head>
-<body class="bg-zinc-100 dark:bg-[#08080a] text-zinc-900 dark:text-zinc-100 min-h-screen flex justify-center selection:bg-amber-500 selection:text-black">
+<body class="bg-zinc-100 dark:bg-[#08080a] text-zinc-900 dark:text-zinc-100 min-h-screen flex justify-center selection:bg-rose-500 selection:text-white">
+
+    <!-- Christmas Snowfall Container -->
+    <div id="snow-container" aria-hidden="true"></div>
 
     <!-- =====================================================================
          MAINTENANCE MODE OVERLAY
@@ -172,16 +209,16 @@
          INITIAL NOTICE MODAL (ផ្ទាំងជូនដំណឹងដំបូង)
     ====================================================================== -->
     <div id="welcome-notice-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-end sm:items-center justify-center p-2 sm:p-4 transition-opacity duration-300">
-        <div class="w-full max-w-md bg-[#121214] border border-zinc-800/90 rounded-[28px] p-5 sm:p-6 shadow-2xl text-white flex flex-col max-h-[94vh] overflow-y-auto">
+        <div class="w-full max-w-md bg-[#121214] border border-rose-500/30 rounded-[28px] p-5 sm:p-6 shadow-2xl text-white flex flex-col max-h-[94vh] overflow-y-auto">
             <div class="w-10 h-1 bg-zinc-700 rounded-full mx-auto mb-4"></div>
 
             <div class="flex flex-col items-center text-center mb-5">
-                <div class="w-16 h-16 rounded-full bg-zinc-800/80 border border-zinc-700 flex items-center justify-center mb-3 animate-shield-float">
-                    <div class="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shadow-lg">
-                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-rose-500/30 to-emerald-500/30 border border-rose-500/50 flex items-center justify-center mb-3 animate-shield-float">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-gift text-xl"></i>
                     </div>
                 </div>
-                <p class="text-[11px] font-medium text-zinc-400 tracking-wide mb-1">ការជូនដំណឹងសំខាន់</p>
+                <p class="text-[11px] font-bold text-emerald-400 tracking-wide mb-1">🎄 រីករាយបុណ្យណូអែល 2026 • Merry Christmas</p>
                 <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2.5">សូមអានការណែនាំមុនប្រើប្រាស់</h2>
                 <span class="inline-flex items-center px-4 py-1 rounded-full bg-white text-black text-xs font-bold shadow-sm">
                     សម្រាប់អ្នកទិញ
@@ -221,8 +258,8 @@
                 </div>
             </div>
 
-            <button type="button" onclick="acceptNotice()" class="w-full py-3.5 rounded-2xl bg-white hover:bg-zinc-200 active:scale-[0.98] text-black font-bold text-sm tracking-wide transition-all shadow-lg cursor-pointer">
-                យល់ព្រម
+            <button type="button" onclick="acceptNotice()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-emerald-600 hover:from-rose-400 hover:to-emerald-500 active:scale-[0.98] text-white font-bold text-sm tracking-wide transition-all shadow-lg cursor-pointer">
+                យល់ព្រម 🎄
             </button>
         </div>
     </div>
@@ -240,14 +277,14 @@
                 <!-- Top Brand Header Card (ចុចលើរូបភាព 7 ដងដើម្បីបើក Admin) -->
                 <div class="rounded-[24px] bg-white dark:bg-[#131316] border border-zinc-200 dark:border-zinc-800/80 p-3 flex items-center justify-between gap-2 shadow-sm">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <button type="button" onclick="handleBrandAvatarTap()" class="w-10 h-10 rounded-full border-2 border-amber-500/80 bg-zinc-900 flex items-center justify-center shadow-inner shrink-0 cursor-pointer active:scale-95 transition-transform">
-                            <i class="fa-solid fa-fire text-amber-500 text-sm"></i>
+                        <button type="button" onclick="handleBrandAvatarTap()" class="w-10 h-10 rounded-full border-2 border-rose-500/80 bg-emerald-950 flex items-center justify-center shadow-inner shrink-0 cursor-pointer active:scale-95 transition-transform">
+                            <i class="fa-solid fa-sleigh text-amber-400 text-sm"></i>
                         </button>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <h1 id="ui-brand-name" class="text-sm font-extrabold tracking-tight text-zinc-900 dark:text-white leading-tight">TheOnlyVIP</h1>
-                                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 leading-none">
-                                    VIP
+                                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 leading-none">
+                                    🎄 XMAS
                                 </span>
                             </div>
                             <p class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate" data-i18n="brandSubtitle">គ្រប់គ្រងគណនី V2Box ល្បឿនលឿន</p>
@@ -265,27 +302,27 @@
                     </div>
                 </div>
 
-                <!-- Animated Festival Logo Banner -->
-                <div id="festival-banner-card" class="relative overflow-hidden rounded-[24px] bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/20 dark:from-amber-500/20 dark:via-orange-950/35 dark:to-amber-500/20 border border-amber-500/40 px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm animate-festival-gradient">
+                <!-- Animated Christmas Festival Logo Banner -->
+                <div id="festival-banner-card" class="relative overflow-hidden rounded-[24px] bg-gradient-to-r from-rose-600/20 via-emerald-600/20 to-amber-500/20 dark:from-rose-950/50 dark:via-emerald-950/45 dark:to-rose-950/45 border border-rose-500/45 px-3.5 py-2.5 flex items-center justify-between gap-2.5 shadow-sm animate-festival-gradient">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-black flex items-center justify-center shrink-0 shadow-md animate-festival-boat">
-                            <i class="fa-solid fa-dharmachakra text-lg"></i>
-                            <span class="w-4 h-4 rounded-full bg-amber-200 text-amber-900 text-[9px] flex items-center justify-center absolute -top-1 -right-1 border border-amber-500 animate-festival-moon">
-                                <i class="fa-solid fa-moon"></i>
+                        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shrink-0 shadow-md animate-festival-boat">
+                            <i class="fa-solid fa-tree text-lg"></i>
+                            <span class="w-4 h-4 rounded-full bg-amber-300 text-amber-900 text-[8px] flex items-center justify-center absolute -top-1 -right-1 border border-amber-500 animate-festival-moon">
+                                <i class="fa-solid fa-star"></i>
                             </span>
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping shrink-0"></span>
-                                <span id="ui-banner-tag" class="text-[9.5px] font-extrabold uppercase tracking-wider text-amber-500 dark:text-amber-300" data-i18n="bannerTag">ព្រឹត្តិការណ៍ពិសេសប្រចាំរដូវកាល</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping shrink-0"></span>
+                                <span id="ui-banner-tag" class="text-[9.5px] font-extrabold uppercase tracking-wider text-rose-500 dark:text-rose-300" data-i18n="bannerTag">រីករាយបុណ្យណូអែល • Merry Christmas</span>
                             </div>
                             <h2 id="ui-banner-title" class="text-xs sm:text-[13px] font-extrabold text-zinc-900 dark:text-white truncate leading-snug">
-                                ស្វាគមន៍រដូវកាលបុណ្យចុងឆ្នាំ • VIP ល្បឿនលឿន
+                                រីករាយបុណ្យណូអែល 2026 • VIP ល្បឿនលឿន
                             </h2>
                         </div>
                     </div>
-                    <div class="px-2 py-1 rounded-xl bg-amber-500/20 border border-amber-500/35 text-[10px] font-extrabold text-amber-500 dark:text-amber-300 shrink-0">
-                        🇰🇭
+                    <div class="px-2 py-1 rounded-xl bg-rose-500/20 border border-rose-500/35 text-xs font-extrabold shrink-0">
+                        🎅
                     </div>
                 </div>
 
@@ -362,13 +399,13 @@
                             <div id="pkg-gb-0" class="text-[10px] font-bold text-sky-400">40 GB</div>
                         </button>
 
-                        <button type="button" onclick="openEmoneyTopup(adminConfig.prices[1], '30 ថ្ងៃ (' + (adminConfig.dataLimits[1] || '80 GB') + ')')" class="relative rounded-2xl bg-zinc-50 dark:bg-[#1a1612] border-2 border-amber-500 p-2.5 text-center transition-all active:scale-[0.98] cursor-pointer animate-hot-burn">
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-black text-[9px] font-black uppercase tracking-wide mb-0.5 animate-badge-move">
-                                <i class="fa-solid fa-fire text-[8px]"></i> HOT
+                        <button type="button" onclick="openEmoneyTopup(adminConfig.prices[1], '30 ថ្ងៃ (' + (adminConfig.dataLimits[1] || '80 GB') + ')')" class="relative rounded-2xl bg-zinc-50 dark:bg-[#1e1214] border-2 border-rose-500 p-2.5 text-center transition-all active:scale-[0.98] cursor-pointer animate-hot-burn">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-black uppercase tracking-wide mb-0.5 animate-badge-move">
+                                <i class="fa-solid fa-gift text-[8px]"></i> XMAS HOT
                             </span>
                             <div class="text-xs font-extrabold text-zinc-900 dark:text-white" data-i18n="days30">30 ថ្ងៃ</div>
                             <div id="pkg-price-1" class="text-sm font-extrabold font-mono text-amber-400 my-0.5">1.49$</div>
-                            <div id="pkg-gb-1" class="text-[10px] font-bold text-amber-400">80 GB</div>
+                            <div id="pkg-gb-1" class="text-[10px] font-bold text-rose-400">80 GB</div>
                         </button>
 
                         <button type="button" onclick="openEmoneyTopup(adminConfig.prices[2], '60 ថ្ងៃ (' + (adminConfig.dataLimits[2] || '160 GB') + ')')" class="rounded-2xl bg-zinc-50 dark:bg-[#18181c] hover:bg-zinc-100 dark:hover:bg-[#202026] border border-zinc-200 dark:border-zinc-800 p-2.5 text-center transition-all active:scale-[0.98] cursor-pointer">
@@ -389,8 +426,8 @@
                             <div id="pkg-gb-4" class="text-[10px] font-bold text-sky-400">500 GB</div>
                         </button>
 
-                        <button type="button" onclick="openEmoneyTopup(adminConfig.prices[5], '365 ថ្ងៃ (' + (adminConfig.dataLimits[5] || '1000 GB') + ')')" class="relative rounded-2xl bg-zinc-50 dark:bg-[#18181c] hover:bg-zinc-100 dark:hover:bg-[#202026] border border-amber-500/50 p-2.5 text-center transition-all active:scale-[0.98] cursor-pointer overflow-hidden">
-                            <span class="inline-block px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[8.5px] font-black uppercase tracking-wide mb-0.5 animate-corner-ribbon">
+                        <button type="button" onclick="openEmoneyTopup(adminConfig.prices[5], '365 ថ្ងៃ (' + (adminConfig.dataLimits[5] || '1000 GB') + ')')" class="relative rounded-2xl bg-zinc-50 dark:bg-[#18181c] hover:bg-zinc-100 dark:hover:bg-[#202026] border border-emerald-500/50 p-2.5 text-center transition-all active:scale-[0.98] cursor-pointer overflow-hidden">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[8.5px] font-black uppercase tracking-wide mb-0.5 animate-corner-ribbon">
                                 SAVE 20%
                             </span>
                             <div class="text-xs font-extrabold text-zinc-900 dark:text-white" data-i18n="days365">365 ថ្ងៃ</div>
@@ -473,14 +510,14 @@
 
                 <!-- Bottom Calendar Badge & Running Marquee Card -->
                 <div class="rounded-[22px] bg-white dark:bg-[#131316] border border-zinc-200 dark:border-zinc-800/80 p-2.5 flex items-center gap-3 overflow-hidden shadow-sm">
-                    <div class="w-11 h-12 rounded-2xl bg-zinc-100 dark:bg-[#1a1a1f] border border-zinc-200 dark:border-zinc-800 flex flex-col items-center justify-center shrink-0">
-                        <span id="holiday-day-short" class="text-[9.5px] font-extrabold text-amber-400 leading-none">ចន្ទ</span>
-                        <span id="holiday-day-num" class="text-sm font-black font-mono text-zinc-900 dark:text-white leading-tight mt-0.5">30</span>
+                    <div class="w-11 h-12 rounded-2xl bg-zinc-100 dark:bg-[#1a1a1f] border border-rose-500/30 flex flex-col items-center justify-center shrink-0">
+                        <span id="holiday-day-short" class="text-[9.5px] font-extrabold text-rose-400 leading-none">ពុធ</span>
+                        <span id="holiday-day-num" class="text-sm font-black font-mono text-zinc-900 dark:text-white leading-tight mt-0.5">23</span>
                     </div>
                     <div class="min-w-0 flex-1 overflow-hidden">
                         <div id="ui-marquee-track" class="animate-holiday-marquee flex items-center gap-6 text-xs font-bold text-zinc-700 dark:text-zinc-200 whitespace-nowrap">
-                            <span>🇰🇭 សួស្តី! រីករាយប្រើប្រាស់សេវាកម្ម V2Box VIP ល្បឿនលឿន និងមានស្ថិរភាពខ្ពស់</span>
-                            <span>⚡ ជំនួយបច្ចេកទេស 24/7 • សូមគោរពលក្ខខណ្ឌប្រើប្រាស់គណនី</span>
+                            <span>🎄 រីករាយបុណ្យណូអែល 2026! សូមជូនពរសមាជិក TheOnlyVIP ទាំងអស់មានសំណាងល្អ និងប្រើប្រាស់ V2Box VIP ល្បឿនលឿន ❄️</span>
+                            <span>🎁 ជំនួយបច្ចេកទេស 24/7 • សូមគោរពលក្ខខណ្ឌប្រើប្រាស់គណនី</span>
                         </div>
                     </div>
                 </div>
@@ -623,7 +660,7 @@
                         </div>
 
                         <div id="id-unlock-active-controls" class="hidden space-y-2">
-                            <div class="flex items-center justify-between text-[11]">
+                            <div class="flex items-center justify-between text-[11px]">
                                 <span class="text-emerald-400 font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i>បានបើកសោតាម ID រួចរាល់</span>
                                 <button type="button" onclick="relockDeviceIdAccess()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-bold cursor-pointer">
                                     ចាក់សោវិញ
@@ -652,7 +689,7 @@
                             <i class="fa-solid fa-shield-halved text-amber-400"></i>
                             <span data-i18n="viewGuideBtn">មើលការណែនាំ</span>
                         </button>
-                        <button type="button" onclick="handleSettingsTelegramTap()" class="px-4 py-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                        <button type="button" onclick="handleSettingsTelegramTap()" class="px-4 py-2.5 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-brands fa-telegram text-sm"></i>
                             <span>Telegram</span>
                         </button>
@@ -770,6 +807,24 @@
                     <span>🎁</span>
                     <span data-i18n="claimBonusBtn">ទទួលយក $5.00 បន្ថែម</span>
                 </button>
+
+                <div id="portal-add-gb-addon-panel" class="hidden pt-2.5 border-t border-white/10 space-y-2">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span id="portal-addon-code-tag" class="text-[10.5px] font-extrabold text-emerald-400">
+                            <i class="fa-solid fa-database mr-1"></i>បន្ថែម GB & ទិន្នន័យ
+                        </span>
+                        <select id="portal-addon-package-select" onchange="updatePortalAddonCostPreview()" class="px-2 py-1 rounded-xl bg-black/50 border border-white/15 text-[10.5px] font-bold text-amber-300 focus:outline-none">
+                            <option value="10|1.00|0">+10 GB ($1.00)</option>
+                            <option value="30|2.50|0">+30 GB ($2.50)</option>
+                            <option value="80|5.00|30">+80 GB + 30 ថ្ងៃ ($5.00)</option>
+                            <option value="200|10.00|60">+200 GB + 60 ថ្ងៃ ($10.00)</option>
+                        </select>
+                    </div>
+                    <button id="portal-btn-add-gb-deduct" type="button" onclick="confirmAddGbAndDeductBalance()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-black text-xs font-black flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98] cursor-pointer">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span id="portal-add-gb-btn-label">បន្ថែម GB & កាត់ប្រាក់ ($1.00)</span>
+                    </button>
+                </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
@@ -827,7 +882,7 @@
                     </div>
                     <div class="min-w-0">
                         <span class="text-[9.5px] font-bold text-zinc-500 block">VIP Key / UUID</span>
-                        <span id="home-vip-key-text" class="text-[11px] font-mono font-bold text-amber-400 truncate block">3c73a362-e289-40ac-9174-5de6c31d551e</span>
+                        <span id="home-vip-key-text" class="text-[11px] font-mono font-bold text-amber-400 truncate block">8f92c4a1-7b3e-4d6a-a190-5e24b8c7d319</span>
                     </div>
                 </div>
                 <button type="button" onclick="copyVipKeyGuarded()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-[10.5px] font-extrabold shrink-0 transition-colors cursor-pointer">
@@ -951,7 +1006,7 @@
             </div>
 
             <div class="flex items-center gap-1.5">
-                <input id="khqr-promo-input" type="text" placeholder="កូដបញ្ចុះតម្លៃ (ឧ. VIP10)" class="flex-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono uppercase">
+                <input id="khqr-promo-input" type="text" placeholder="បញ្ចូលកូដបញ្ចុះតម្លៃ..." class="flex-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono uppercase">
                 <button type="button" onclick="applyKhqrPromoCode()" class="px-3 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 text-xs font-extrabold cursor-pointer">
                     ប្រើកូដ
                 </button>
@@ -1051,8 +1106,8 @@
     <!-- =====================================================================
          ADMIN CONTROL CENTER MODAL
     ====================================================================== -->
-    <div id="admin-modal" onclick="if(event.target===this) closeAdminModal()" class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-3">
-        <div class="w-full max-w-md bg-white dark:bg-[#141418] border border-zinc-200 dark:border-zinc-800 rounded-[28px] p-4 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
+    <div id="admin-modal" onclick="if(event.target===this) closeAdminModal()" class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-sm items-center justify-center p-2.5 sm:p-3 overflow-y-auto overflow-x-hidden">
+        <div class="w-full max-w-md bg-white dark:bg-[#141418] border border-zinc-200 dark:border-zinc-800 rounded-[28px] p-3.5 sm:p-4 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto overflow-x-hidden">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
@@ -1131,133 +1186,18 @@
                         <button type="button" onclick="addMemberToSection()" class="w-full py-2 rounded-xl bg-emerald-500 text-black text-xs font-extrabold cursor-pointer">+ បន្ថែម ID ចូលផ្នែក</button>
                     </div>
 
-                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-amber-500/35 p-3 space-y-2">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold">បញ្ជី ID សមាជិកតាមផ្នែក</span>
-                            <span id="admin-members-count" class="text-[10px] font-bold text-emerald-400">0 ID</span>
+                            <span class="text-xs font-extrabold text-amber-400">
+                                <i class="fa-solid fa-wallet mr-1"></i>បន្ថែម / កាត់សមតុល្យ (Balance USD)
+                            </span>
+                            <span id="admin-selected-member-balance" class="text-[11px] font-mono font-extrabold text-emerald-400">$0.00</span>
                         </div>
-                        <div id="admin-section-pills" class="flex items-center gap-1 overflow-x-auto pb-1"></div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <select id="admin-section-filter-select" onchange="renderAdminMembersList()" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-bold"></select>
-                            <input id="admin-member-search-input" type="text" oninput="renderAdminMembersList()" placeholder="ស្វែងរក ID / ឈ្មោះ..." class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
-                        </div>
-                        <div id="admin-members-list" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
-                    </div>
-
-                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-sky-500/30 p-3 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                <span class="text-xs font-extrabold text-sky-400">តាមដានសមាជិកកំពុងចូលមើលម៉ឺនុយ</span>
-                            </div>
-                            <div class="flex items-center gap-1">
-                                <span id="admin-live-menu-badge" class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 text-[9.5px] font-mono font-bold">ម៉ឺនុយ៖ ផ្ទះ</span>
-                                <button type="button" onclick="clearAdminMenuTracker()" class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-bold cursor-pointer">សម្អាត</button>
-                            </div>
-                        </div>
-                        <div id="admin-live-menu-feed" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
-                    </div>
-                </div>
-
-                <!-- SUB-TAB 2: ORDERS & PROMO CODES -->
-                <div id="admin-subtab-orders" class="hidden space-y-3">
-                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold">វិក្កយបត្ររង់ចាំអនុម័ត</span>
-                            <div class="flex items-center gap-1.5">
-                                <span id="admin-pending-orders-count" class="text-[10px] font-bold text-amber-400">0 វិក្កយបត្រ</span>
-                                <button type="button" onclick="collectAndSendOrdersSummary()" class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-400 text-[10px] font-bold cursor-pointer">ចម្លងសរុប</button>
-                            </div>
-                        </div>
-                        <div id="admin-pending-orders-list" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
-                    </div>
-
-                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold">កូដបញ្ចុះតម្លៃ (Promo Codes)</span>
-                            <span id="admin-promo-count" class="text-[10px] font-bold text-purple-400">0 កូដ</span>
-                        </div>
-                        <div class="grid grid-cols-5 gap-1.5">
-                            <input id="admin-promo-code-input" type="text" placeholder="VIP20" class="col-span-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono uppercase">
-                            <input id="admin-promo-discount-input" type="number" min="1" max="90" placeholder="% បញ្ចុះ" class="col-span-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            <button type="button" onclick="addAdminPromoCode()" class="py-1.5 rounded-xl bg-purple-500 text-white text-xs font-extrabold cursor-pointer">បន្ថែម</button>
-                        </div>
-                        <div id="admin-promo-list" class="space-y-1 max-h-32 overflow-y-auto"></div>
-                    </div>
-                </div>
-
-                <!-- SUB-TAB 3: SERVER NODES & SUBSCRIPTION URL -->
-                <div id="admin-subtab-servers" class="hidden space-y-3">
-                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-sky-500/30 p-3 space-y-1.5">
-                        <label class="text-[10.5px] font-extrabold text-sky-400 block">VIP Subscription URL (បញ្ចូលថ្មីបើចង់ប្តូរ)</label>
-                        <input id="admin-vip-sub-url-input" type="password" placeholder="•••••••••••• (បានរក្សាទុកជាសម្ងាត់)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-sky-400">
-                    </div>
-
-                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <label class="text-[10.5px] font-extrabold text-zinc-500">Global VLESS UUID Key</label>
-                            <button type="button" onclick="generateNewAdminUuid()" class="text-[10px] font-bold text-amber-400 hover:underline cursor-pointer">បង្កើត UUID ថ្មី</button>
-                        </div>
-                        <input id="admin-global-uuid-input" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-amber-400">
-                    </div>
-
-                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
-                        <span class="text-xs font-extrabold block">បន្ថែមម៉ាស៊ីនមេថ្មី</span>
-                        <div class="grid grid-cols-4 gap-1.5">
-                            <input id="admin-srv-flag" type="text" placeholder="🇰🇭" class="px-2 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs text-center">
-                            <input id="admin-srv-name" type="text" placeholder="ឈ្មោះ Server" class="col-span-3 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
-                        </div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <input id="admin-srv-host" type="text" placeholder="Host" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            <input id="admin-srv-ip" type="text" placeholder="IP" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                        </div>
+                        <select id="admin-balance-target-select" onchange="syncAdminSelectedMemberBalancePreview()" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono font-bold"></select>
                         <div class="flex items-center gap-1.5">
-                            <input id="admin-srv-region" type="text" placeholder="តំបន់ (ឧ. Cambodia (KH))" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
-                            <button type="button" onclick="addAdminServerNode()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-black text-xs font-extrabold shrink-0 cursor-pointer">+ បន្ថែម</button>
-                        </div>
-                    </div>
-
-                    <div id="admin-servers-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
-                </div>
-
-                <!-- SUB-TAB 4: SYSTEM, KHQR & TELEGRAM BOT API -->
-                <div id="admin-subtab-system" class="hidden space-y-3">
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="text-[10.5px] font-bold text-zinc-500 block mb-1">គណនី KHQR</label>
-                            <input id="admin-emoney-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                        </div>
-                        <div>
-                            <label class="text-[10.5px] font-bold text-zinc-500 block mb-1">ឈ្មោះហាង</label>
-                            <input id="admin-merchant-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="text-[10.5px] font-bold text-zinc-500 block mb-1">KHQR Payload String (EMV QR)</label>
-                        <textarea id="admin-khqr-payload-input" rows="2" placeholder="000201010211..." class="w-full px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-[10.5px] font-mono text-amber-400"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="text-[10.5px] font-bold text-zinc-500 block mb-1">តម្លៃកញ្ចប់ទាំង 6</label>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <input id="admin-p0" type="text" class="px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            <input id="admin-p1" type="text" class="px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            <input id="admin-p2" type="text" class="px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            <input id="admin-p3" type="text" class="px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            <input id="admin-p4" type="text" class="px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            <input id="admin-p5" type="text" class="px-2.5 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="text-[10.5px] font-bold text-zinc-500 block mb-1">ថ្ងៃនៅសល់ (គណនាស្វ័យប្រវត្តិ)</label>
-                            <input id="admin-days-input" type="number" readonly class="w-full px-3 py-1.5 rounded-xl bg-zinc-200/70 dark:bg-[#121216] border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-400">
-                        </div>
-                        <div>
-                            <label class="text-[10.5px] font-bold text-zinc-500 block mb-1">ថ្ងៃផុតកំណត់ (DD/MM/YYYY)</label>
-                            <input id="admin-expiry-input" type="text" oninput="syncAdminExpiryPreview()" class="w-full px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            <input id="admin-balance-amount-input" type="number" step="0.01" min="0.01" placeholder="ចំនួន $ (ឧ. 5.00)" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            <button type="button" onclick="adminAdjustMemberBalance('add')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold shrink-0 cursor-pointer">+ បន្ថែម</button>
+                            <button type="button" onclick="adminAdjustMemberBalance('deduct')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 text-xs font-extrabold shrink-0 cursor-pointer">- កាត់</button>
                         </div>
                     </div>
 
@@ -1266,29 +1206,169 @@
                             <span class="text-xs font-extrabold">បិទប្រព័ន្ធបណ្តោះអាសន្ន (Maintenance)</span>
                             <input id="admin-maintenance-toggle" type="checkbox" class="w-4 h-4 accent-rose-500 cursor-pointer">
                         </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2 min-w-0 overflow-hidden">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-sky-400 truncate">តាមដានម៉ឺនុយសមាជិក</span>
+                            <span id="admin-live-menu-badge" class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 text-[9.5px] font-bold shrink-0">ម៉ឺនុយ៖ ផ្ទះ</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                            <input id="admin-member-search-input" type="text" oninput="renderAdminMembersList()" placeholder="ស្វែងរកឈ្មោះ ឬ Device ID..." class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
+                            <select id="admin-section-filter-select" onchange="renderAdminMembersList()" class="max-w-[130px] px-2 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-bold truncate"></select>
+                            <button type="button" onclick="clearAdminMenuTracker()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-[10px] font-bold shrink-0 cursor-pointer">សម្អាត</button>
+                        </div>
+                        <div id="admin-section-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+                        <div id="admin-members-list" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+                        <div class="flex items-center justify-between text-[10px] text-zinc-500 pt-1">
+                            <span>កំណត់ត្រាចូលមើលម៉ឺនុយ</span>
+                            <span id="admin-members-count" class="font-mono font-bold text-zinc-400">0 / 0 ID</span>
+                        </div>
+                        <div id="admin-live-menu-feed" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 2: ORDERS & PROMO CODES (បញ្ជាទិញ) -->
+                <div id="admin-subtab-orders" class="hidden space-y-3">
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-amber-400">បញ្ជីវិក្កយបត្ររង់ចាំអនុម័ត</span>
+                            <span id="admin-pending-orders-count" class="text-[10px] font-mono font-bold text-zinc-400">0 វិក្កយបត្រ</span>
+                        </div>
+                        <div id="admin-pending-orders-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+                        <button type="button" onclick="collectAndSendOrdersSummary()" class="w-full py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 text-[10.5px] font-extrabold cursor-pointer">
+                            <i class="fa-regular fa-copy mr-1"></i>ចម្លងរបាយការណ៍វិក្កយបត្រ
+                        </button>
+                    </div>
+
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-purple-400">កូដបញ្ចុះតម្លៃ (Promo Codes)</span>
+                            <span id="admin-promo-count" class="text-[10px] font-mono font-bold text-zinc-400">0 កូដ</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <input id="admin-promo-code-input" type="text" placeholder="ឈ្មោះកូដ (ឧ. XMAS20)" class="col-span-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono uppercase">
+                            <input id="admin-promo-discount-input" type="number" min="1" max="90" placeholder="% បញ្ចុះ" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                        </div>
+                        <button type="button" onclick="addAdminPromoCode()" class="w-full py-1.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-extrabold cursor-pointer">
+                            + បង្កើតកូដបញ្ចុះតម្លៃ
+                        </button>
+                        <div id="admin-promo-list" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 3: SERVERS & PACKAGES (គ្រប់ សេវើ) -->
+                <div id="admin-subtab-servers" class="hidden space-y-3">
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
+                        <span class="text-xs font-extrabold block text-sky-400">បន្ថែមម៉ាស៊ីនមេ VIP ថ្មី</span>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <input id="admin-srv-flag" type="text" placeholder="ទង់ (🇰🇭)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
+                            <input id="admin-srv-name" type="text" placeholder="ឈ្មោះ Server" class="col-span-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
+                        </div>
                         <div class="grid grid-cols-2 gap-1.5">
+                            <input id="admin-srv-host" type="text" placeholder="Host (ឧ. kh-vip2.net)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            <input id="admin-srv-ip" type="text" placeholder="IP (ឧ. 103.216.50.25)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                        </div>
+                        <input id="admin-srv-region" type="text" placeholder="តំបន់ (ឧ. Cambodia (KH))" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
+                        <button type="button" onclick="addAdminServerNode()" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold cursor-pointer">
+                            + បន្ថែមម៉ាស៊ីនមេ
+                        </button>
+                        <div id="admin-servers-list" class="space-y-1.5 max-h-36 overflow-y-auto pt-1"></div>
+                    </div>
+
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
+                        <span class="text-xs font-extrabold block text-amber-400">តម្លៃកញ្ចប់ & សុពលភាព (6 កញ្ចប់)</span>
+                        <div class="grid grid-cols-3 gap-1.5">
                             <div>
-                                <label class="text-[10px] font-bold text-zinc-500 block mb-1">PIN សម្ងាត់ Admin</label>
-                                <input id="admin-newpin-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                                <label class="text-[9.5px] text-zinc-500 block">15 ថ្ងៃ</label>
+                                <input id="admin-p0" type="text" class="w-full px-2 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-zinc-500 block mb-1">ពាក្យសម្ងាត់ ID លំនាំដើម</label>
-                                <input id="admin-default-idpass-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                                <label class="text-[9.5px] text-zinc-500 block">30 ថ្ងៃ</label>
+                                <input id="admin-p1" type="text" class="w-full px-2 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">60 ថ្ងៃ</label>
+                                <input id="admin-p2" type="text" class="w-full px-2 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">90 ថ្ងៃ</label>
+                                <input id="admin-p3" type="text" class="w-full px-2 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">180 ថ្ងៃ</label>
+                                <input id="admin-p4" type="text" class="w-full px-2 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">365 ថ្ងៃ</label>
+                                <input id="admin-p5" type="text" class="w-full px-2 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 pt-1">
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">ថ្ងៃនៅសល់</label>
+                                <input id="admin-days-input" type="number" class="w-full px-2.5 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">ថ្ងៃផុតកំណត់</label>
+                                <input id="admin-expiry-input" type="text" onchange="syncAdminExpiryPreview()" class="w-full px-2.5 py-1 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 4: SYSTEM, KHQR & BOT API (ប្រព័ន្ធ & Bot) -->
+                <div id="admin-subtab-system" class="hidden space-y-3">
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-zinc-200 dark:border-zinc-800 p-3 space-y-2">
+                        <span class="text-xs font-extrabold block text-emerald-400">កំណត់ KHQR & Subscription Link</span>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">គណនី KHQR (USD)</label>
+                                <input id="admin-emoney-input" type="text" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                            </div>
+                            <div>
+                                <label class="text-[9.5px] text-zinc-500 block">ឈ្មោះម្ចាស់គណនី</label>
+                                <input id="admin-merchant-input" type="text" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
                             </div>
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-sky-400 block mb-1">Telegram Bot Token API</label>
-                            <input id="admin-tg-token-input" type="password" placeholder="•••••••••••• (បានលាក់ជាសម្ងាត់)" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-[11px] font-mono text-sky-400">
+                            <label class="text-[9.5px] text-zinc-500 block">KHQR Payload String</label>
+                            <input id="admin-khqr-payload-input" type="text" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-[10.5px] font-mono">
                         </div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                            <div>
-                                <label class="text-[10px] font-bold text-zinc-500 block mb-1">Bot Username</label>
-                                <input id="admin-tg-bot-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                        <div>
+                            <label class="text-[9.5px] text-zinc-500 block">Admin PIN ថ្មី</label>
+                            <input id="admin-newpin-input" type="text" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="text-[9.5px] text-zinc-500 block">Global UUID</label>
+                            <div class="flex items-center gap-1.5">
+                                <input id="admin-global-uuid-input" type="text" class="flex-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-[10.5px] font-mono">
+                                <button type="button" onclick="generateNewAdminUuid()" class="px-2.5 py-1.5 rounded-xl bg-zinc-200 dark:bg-zinc-800 text-[10px] font-bold shrink-0 cursor-pointer">Random</button>
                             </div>
-                            <div>
-                                <label class="text-[10px] font-bold text-zinc-500 block mb-1">Admin Chat ID</label>
-                                <input id="admin-tg-chatid-input" type="password" placeholder="••••••••" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
-                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[9.5px] text-zinc-500 block">VIP Subscription URL ថ្មី (ទុកទទេ=ប្រើបច្ចុប្បន្ន)</label>
+                            <input id="admin-vip-sub-url-input" type="text" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-[10.5px] font-mono">
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-zinc-50 dark:bg-[#19191e] border border-sky-500/35 p-3 space-y-2 min-w-0 overflow-hidden">
+                        <span class="text-xs font-extrabold block text-sky-400">ប្រព័ន្ធគ្រប់គ្រង Telegram Bot API</span>
+                        <div>
+                            <label class="text-[10px] font-bold text-sky-400 block mb-1">Telegram Bot Token API</label>
+                            <input id="admin-tg-token-input" type="password" placeholder="បញ្ចូល Token ថ្មី (ទុកទទេ=ប្រើ Token បច្ចុប្បន្ន)" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-sky-400 block mb-1">Admin Chat ID (សម្រាប់ទទួលសារពី Bot)</label>
+                            <input id="admin-tg-chatid-input" type="text" placeholder="ទុកទទេ=ប្រើ Chat ID បច្ចុប្បន្ន (8996477634)" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-sky-400 block mb-1">Telegram Bot Username (@bot)</label>
+                            <input id="admin-tg-bot-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="text-[9.5px] text-zinc-500 block">ពាក្យសម្ងាត់ ID លំនាំដើម</label>
+                            <input id="admin-default-idpass-input" type="text" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
                         </div>
                         <div class="grid grid-cols-2 gap-1.5">
                             <div>
@@ -1300,10 +1380,16 @@
                                 <input id="admin-tg-channel-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs font-mono">
                             </div>
                         </div>
-                        <button type="button" onclick="testRealTelegramBotConnection()" class="w-full py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 text-[11px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-brands fa-telegram"></i>
-                            <span id="admin-test-bot-btn-label">តេស្តភ្ជាប់ Bot (@theonlyvip2028kh_Bot)</span>
-                        </button>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="testRealTelegramBotConnection()" class="py-2 px-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 text-[10.5px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i class="fa-brands fa-telegram shrink-0"></i>
+                                <span id="admin-test-bot-btn-label" class="truncate">តេស្តភ្ជាប់ Bot</span>
+                            </button>
+                            <button type="button" onclick="sendSampleVipUnlockRequestToBot()" class="py-2 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-[10.5px] font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-key shrink-0"></i>
+                                <span class="truncate">តេស្តផ្ញើសំណើ ID</span>
+                            </button>
+                        </div>
                         <div>
                             <label class="text-[10px] font-bold text-zinc-500 block mb-1">ចំណងជើងបដាពិធីបុណ្យ</label>
                             <input id="admin-banner-title-input" type="text" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 text-xs">
@@ -1423,7 +1509,7 @@
                 }
                 return id;
             } catch (e) {
-                return '5b18efac-c0e7-4013-8f7f-9bd2e955f729';
+                return '7d94a812-6f3b-4c2e-b819-3a72e19c4085';
             }
         })();
 
@@ -1438,7 +1524,7 @@
                 protocol: 'VLESS xhttp + TLS • Ultra Low Ping',
                 protocolKm: 'VLESS xhttp + TLS • ល្បឿនលឿន Ping ទាបបំផុត',
                 protocolEn: 'VLESS xhttp + TLS • Ultra Low Ping',
-                ping: 12,
+                ping: 2,
                 host: 'kh-vip1.theonlyvip.net',
                 port: 443,
                 ipDisplay: '103.216.50.18',
@@ -1456,7 +1542,7 @@
                 protocol: 'VLESS WS + TLS • Gaming & 4K',
                 protocolKm: 'VLESS WS + TLS • លេងហ្គេម និងមើល 4K',
                 protocolEn: 'VLESS WS + TLS • Gaming & 4K',
-                ping: 24,
+                ping: 5,
                 host: 'sg-vip1.theonlyvip.net',
                 port: 443,
                 ipDisplay: '139.99.88.210',
@@ -1474,7 +1560,7 @@
                 protocol: 'VLESS gRPC + TLS • High Speed',
                 protocolKm: 'VLESS gRPC + TLS • ល្បឿនលឿនខ្ពស់',
                 protocolEn: 'VLESS gRPC + TLS • High Speed',
-                ping: 22,
+                ping: 4,
                 host: 'vn-vip1.theonlyvip.net',
                 port: 443,
                 ipDisplay: '36.37.133.245',
@@ -1492,7 +1578,7 @@
                 protocol: 'VLESS xhttp + Reality • Fast Route',
                 protocolKm: 'VLESS xhttp + Reality • ផ្លូវលឿនស្ថិរភាព',
                 protocolEn: 'VLESS xhttp + Reality • Fast Route',
-                ping: 36,
+                ping: 8,
                 host: 'hk-vip1.theonlyvip.net',
                 port: 443,
                 ipDisplay: '45.121.184.92',
@@ -1510,7 +1596,7 @@
                 protocol: 'VLESS xhttp + TLS • Smooth Route',
                 protocolKm: 'VLESS xhttp + TLS • ល្បឿនរលូនស្ថិរភាព',
                 protocolEn: 'VLESS xhttp + TLS • Smooth Route',
-                ping: 29,
+                ping: 9,
                 host: 'id-vip1.theonlyvip.net',
                 port: 443,
                 ipDisplay: '103.168.144.72',
@@ -1528,11 +1614,11 @@
             emoneyPhone: '013 053 348',
             merchantName: 'CHANN KHANN',
             customKhqrPayload: defaultKhqrPayloadString,
-            vipSubscriptionUrl: 'https://raw.githubusercontent.com/thebestvipkh/appv2box-sup/refs/heads/main/vip.txt',
-            globalUuid: '3c73a362-e289-40ac-9174-5de6c31d551e',
+            vipSubscriptionUrl: 'https://thebestvip.theonlyvip.workers.dev/',
+            globalUuid: memberDeviceId,
             maintenanceMode: false,
-            bannerTitle: 'ស្វាគមន៍រដូវកាលបុណ្យចុងឆ្នាំ • VIP ល្បឿនលឿន',
-            marqueeText: '🇰🇭 សួស្តី! រីករាយប្រើប្រាស់សេវាកម្ម V2Box VIP ល្បឿនលឿន និងមានស្ថិរភាពខ្ពស់ • ⚡ ជំនួយបច្ចេកទេស 24/7 • សូមគោរពលក្ខខណ្ឌប្រើប្រាស់គណនី',
+            bannerTitle: 'រីករាយបុណ្យណូអែល 2026 • VIP ល្បឿនលឿន',
+            marqueeText: '🎄 រីករាយបុណ្យណូអែល 2026! សូមជូនពរសមាជិក TheOnlyVIP ទាំងអស់មានសំណាងល្អ និងប្រើប្រាស់ V2Box VIP ល្បឿនលឿន ❄️ • 🎁 ជំនួយបច្ចេកទេស 24/7 • សូមគោរពលក្ខខណ្ឌប្រើប្រាស់គណនី',
             telegramBotToken: '8547984710:AAFz1YtNi7FfTTaFgljFose2W93FIsWVG8I',
             telegramAdminUserId: '8996477634',
             telegramBotUsername: 'theonlyvip2028kh_Bot',
@@ -1542,10 +1628,7 @@
             prices: ['0.89$', '1.49$', '2.79$', '3.99$', '7.49$', '14.99$'],
             deviceLimits: [1, 1, 2, 2, 3, 5],
             dataLimits: ['40 GB', '80 GB', '160 GB', '250 GB', '500 GB', '1000 GB'],
-            promoCodes: [
-                { code: 'VIP10', discount: 10, active: true },
-                { code: 'THEONLYVIP', discount: 15, active: true }
-            ],
+            promoCodes: [],
             daysLeft: 30,
             expiryDate: '31/12/2026'
         };
@@ -1556,9 +1639,13 @@
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     const legacyUrl = 'https://raw.githubusercontent.com/theonlyvippro/v2ray-x-ray/refs/heads/main/vip.txt';
-                    const resolvedSubUrl = (!parsed.vipSubscriptionUrl || parsed.vipSubscriptionUrl === legacyUrl)
+                    const githubSubUrl = 'https://raw.githubusercontent.com/thebestvipkh/appv2box-sup/refs/heads/main/vip.txt';
+                    const resolvedSubUrl = (!parsed.vipSubscriptionUrl || parsed.vipSubscriptionUrl === legacyUrl || parsed.vipSubscriptionUrl === githubSubUrl)
                         ? defaultAdminConfig.vipSubscriptionUrl
                         : parsed.vipSubscriptionUrl;
+                    const cleanedPromos = Array.isArray(parsed.promoCodes)
+                        ? parsed.promoCodes.filter(p => !['VIP10', 'THEONLYVIP'].includes(String(p.code || '').toUpperCase()))
+                        : [];
                     return {
                         ...defaultAdminConfig,
                         ...parsed,
@@ -1570,7 +1657,7 @@
                         prices: Array.isArray(parsed.prices) && parsed.prices.length === 6 ? parsed.prices : [...defaultAdminConfig.prices],
                         deviceLimits: Array.isArray(parsed.deviceLimits) && parsed.deviceLimits.length === 6 ? parsed.deviceLimits : [...defaultAdminConfig.deviceLimits],
                         dataLimits: Array.isArray(parsed.dataLimits) && parsed.dataLimits.length === 6 ? parsed.dataLimits : [...defaultAdminConfig.dataLimits],
-                        promoCodes: Array.isArray(parsed.promoCodes) ? parsed.promoCodes : defaultAdminConfig.promoCodes.map(p => ({ ...p }))
+                        promoCodes: cleanedPromos
                     };
                 }
             } catch (e) {}
@@ -1580,7 +1667,7 @@
                 prices: [...defaultAdminConfig.prices],
                 deviceLimits: [...defaultAdminConfig.deviceLimits],
                 dataLimits: [...defaultAdminConfig.dataLimits],
-                promoCodes: defaultAdminConfig.promoCodes.map(p => ({ ...p }))
+                promoCodes: []
             };
         })();
 
@@ -1598,6 +1685,7 @@
                             const matchedDefault = defaultServerNodes.find(d => d.id === s.id || d.code === s.code);
                             return {
                                 ...s,
+                                ping: Math.floor(Math.random() * 10) + 1,
                                 protocol: s.protocol || (matchedDefault && matchedDefault.protocol) || 'VLESS xhttp + TLS',
                                 protocolKm: s.protocolKm || (matchedDefault && matchedDefault.protocolKm) || s.protocol || 'VLESS xhttp + TLS',
                                 protocolEn: s.protocolEn || (matchedDefault && matchedDefault.protocolEn) || s.protocol || 'VLESS xhttp + TLS'
@@ -1639,7 +1727,7 @@
         const translations = {
             km: {
                 brandSubtitle: 'គ្រប់គ្រងគណនី V2Box ល្បឿនលឿន',
-                bannerTag: 'ព្រឹត្តិការណ៍ពិសេសប្រចាំរដូវកាល',
+                bannerTag: 'រីករាយបុណ្យណូអែល • Merry Christmas',
                 dateTimeLabel: 'ថ្ងៃខែ និង ម៉ោង',
                 networkIpLabel: 'បណ្តាញ / IP បច្ចុប្បន្ន',
                 topupTitle: 'ទូទាត់តាម KHQR',
@@ -1699,7 +1787,7 @@
             },
             en: {
                 brandSubtitle: 'High-Speed V2Box VIP Account Manager',
-                bannerTag: 'Seasonal Special Event',
+                bannerTag: 'Merry Christmas • Holiday Event',
                 dateTimeLabel: 'Date & Live Time',
                 networkIpLabel: 'Current Network / IP',
                 topupTitle: 'KHQR Auto Payment',
@@ -1758,6 +1846,27 @@
                 regionPrefix: 'Region: '
             }
         };
+
+        /* =====================================================================
+           CHRISTMAS SNOWFALL GENERATOR
+        ====================================================================== */
+        function initChristmasSnow() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const flakes = ['❄', '❅', '❆', '•'];
+            const count = 26;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'snowflake';
+                el.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${Math.random() * 10 + 8}px`;
+                el.style.animationDuration = `${Math.random() * 6 + 7}s`;
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(el);
+            }
+        }
 
         function getLocalizedServerName(srv) {
             if (!srv) return '';
@@ -1984,12 +2093,15 @@
 
         async function sendTelegramBotMessage(text, targetChatId) {
             const token = assembleBotToken(adminConfig.telegramBotToken);
-            const chatId = (targetChatId || assembleAdminChatId(adminConfig.telegramAdminUserId)).trim();
-            if (!token || !chatId) return false;
+            const chatId = String(targetChatId || assembleAdminChatId(adminConfig.telegramAdminUserId) || '').trim();
+            if (!token || !chatId) {
+                addSystemLog('Bot error: missing Bot Token or Chat ID.');
+                return { ok: false, reason: 'missing_config' };
+            }
             try {
                 const payload = JSON.stringify({
                     chat_id: chatId,
-                    text: text
+                    text: String(text || '').trim()
                 });
                 recordRealTrafficBytes(payload.length + 512);
                 const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -1997,10 +2109,39 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: payload
                 });
-                const data = await res.json();
-                return Boolean(data && data.ok);
+                const data = await res.json().catch(() => null);
+                if (res.ok && data && data.ok) {
+                    return { ok: true, data };
+                }
+                const desc = (data && data.description) || `HTTP ${res.status}`;
+                addSystemLog(`Bot API response: ${desc}`);
+                return { ok: false, reason: desc };
             } catch (err) {
-                return false;
+                const errMsg = (err && err.message) || 'Network error';
+                addSystemLog(`Bot request failed: ${errMsg}`);
+                return { ok: false, reason: errMsg };
+            }
+        }
+
+        function buildVipUnlockRequestMessage() {
+            return {
+                message: `🔑 សំណើសុំពាក្យសម្ងាត់បើកសោ V2Box Import តាម ID\n• Device ID: ${memberDeviceId}\n(សូម Admin ពិនិត្យ និងផ្ញើកូដដោយផ្ទាល់)`
+            };
+        }
+
+        async function sendSampleVipUnlockRequestToBot() {
+            const tokenInput = document.getElementById('admin-tg-token-input')?.value.trim();
+            const chatIdInput = document.getElementById('admin-tg-chatid-input')?.value.trim();
+            if (tokenInput) adminConfig.telegramBotToken = tokenInput;
+            if (chatIdInput) adminConfig.telegramAdminUserId = chatIdInput;
+
+            const { message } = buildVipUnlockRequestMessage();
+            const result = await sendTelegramBotMessage(message);
+            if (result.ok) {
+                addSystemLog('Sent ID unlock request (without code) to Telegram Bot.');
+                showToast('បានផ្ញើសំណើបើកសោ ID ចូល Bot ជោគជ័យ!');
+            } else {
+                showToast('មិនអាចផ្ញើទៅ Bot បានទេ • សូមចុច /start ក្នុង Bot ជាមុនសិន');
             }
         }
 
@@ -2011,14 +2152,14 @@
             if (chatIdInput) adminConfig.telegramAdminUserId = chatIdInput;
 
             showToast('កំពុងតេស្តភ្ជាប់ទៅកាន់ Telegram Bot...');
-            const ok = await sendTelegramBotMessage(
+            const result = await sendTelegramBotMessage(
                 `✅ តេស្តភ្ជាប់ជោគជ័យពី TheOnlyVIP!\n• Bot: @${(adminConfig.telegramBotUsername || defaultAdminConfig.telegramBotUsername).replace(/^@/, '')}`
             );
-            if (ok) {
+            if (result.ok) {
                 addSystemLog('Bot alert channel verified.');
                 showToast('ផ្ញើសារតេស្តចូល Telegram ជោគជ័យ!');
             } else {
-                addSystemLog('Bot alert check completed.');
+                addSystemLog(`Bot alert check failed (${result.reason}).`);
                 showToast('មិនអាចផ្ញើបានទេ! សូមចុច /start ក្នុង Bot ជាមុនសិន');
             }
         }
@@ -2153,7 +2294,7 @@
         ====================================================================== */
         function getVipSubscriptionUrl() {
             const rawUrl = (adminConfig.vipSubscriptionUrl || defaultAdminConfig.vipSubscriptionUrl || '').trim();
-            return rawUrl || 'https://raw.githubusercontent.com/thebestvipkh/appv2box-sup/refs/heads/main/vip.txt';
+            return rawUrl || 'https://thebestvip.theonlyvip.workers.dev/';
         }
 
         function hasActiveVipAccess() {
@@ -2181,6 +2322,7 @@
             const validPasswords = [
                 existingMember && existingMember.idPassword,
                 generatedIdCode,
+                `VIP-${cleanId.slice(-4).toUpperCase()}`,
                 adminConfig.defaultIdPassword,
                 adminConfig.pin,
                 '246855'
@@ -2199,7 +2341,7 @@
                 });
                 if (input) input.value = '';
                 updateVipAccessLockUI();
-                addSystemLog(`Device ID ${memberDeviceId.slice(0, 8)}... unlocked using code ${generatedIdCode}.`);
+                addSystemLog(`Device ID ${memberDeviceId.slice(0, 8)}... unlocked.`);
                 showToast('បានបើកសោតាម ID ជោគជ័យ! អាច Import V2Box បានហើយ');
             } else {
                 addSystemLog(`Failed unlock attempt for Device ID ${memberDeviceId.slice(0, 8)}...`);
@@ -2219,18 +2361,24 @@
             showToast('បានចាក់សោ ID វិញរួចរាល់');
         }
 
-        function requestIdPasswordFromBot() {
-            const cleanId = String(memberDeviceId || '').replace(/[^A-Za-z0-9]/g, '');
-            const suffix = (cleanId.slice(-4) || '0000').toUpperCase();
-            const generatedIdCode = `VIP-${suffix}`;
+        async function requestIdPasswordFromBot() {
+            const { message } = buildVipUnlockRequestMessage();
 
-            showToast('កំពុងផ្ញើសំណើសុំកូដបើកសោ V2Box Import ទៅកាន់ Bot...');
-            const msg = `🔑 សំណើសុំកូដបើកសោ V2Box Import តាម ID\n• Device ID: ${memberDeviceId}\n• Generated ID Code: ${generatedIdCode}`;
-            sendTelegramBotMessage(msg);
+            addSystemLog('Requesting ID unlock password via Telegram Bot (no code exposed).');
+
+            const sent = await sendTelegramBotMessage(message);
+            if (sent && sent.ok) {
+                showToast('បានផ្ញើសំណើបើកសោ ID ចូល Bot រួចរាល់!');
+            } else {
+                showToast('កំពុងបើក Bot • សូមរង់ចាំ Admin ផ្ញើពាក្យសម្ងាត់');
+            }
+
             const botUname = (adminConfig.telegramBotUsername || defaultAdminConfig.telegramBotUsername).replace(/^@/, '');
             const url = `https://t.me/${botUname}`;
             const win = window.open(url, '_blank', 'noopener,noreferrer');
-            if (!win) window.location.href = url;
+            if (!win) {
+                try { window.location.href = url; } catch (e) {}
+            }
         }
 
         function enforceVipBeforeAction(actionLabel) {
@@ -2507,8 +2655,9 @@
             recordRealTrafficBytes(1024);
             setTimeout(() => {
                 serverNodes.forEach((s) => {
-                    s.ping = Math.floor(Math.random() * 18) + 10;
+                    s.ping = Math.floor(Math.random() * 10) + 1;
                 });
+                try { localStorage.setItem('theonlyvip_servers', JSON.stringify(serverNodes)); } catch (e) {}
                 renderServers();
                 if (btn) {
                     btn.innerHTML = `<i class="fa-solid fa-signal text-emerald-500"></i> <span>${currentLang === 'km' ? 'តេស្ត Ping' : 'Test Ping'}</span>`;
@@ -2583,14 +2732,16 @@
             const cleanAcc = String(accountId || '013053348').replace(/\s+/g, '').trim();
             const safeMerchant = (String(merchantName || 'CHANN KHANN').replace(/[^A-Za-z0-9 ]/g, '').trim() || 'CHANN KHANN').substring(0, 25);
             const amtStr = Number(amountNum).toFixed(2);
-            const merchantInfo = tlv('00', 'abaakhppxxx@abaa') + tlv('01', cleanAcc);
+            const merchantInfo = tlv('00', 'abaakhppxxx@abaa') + tlv('01', '013053349') + tlv('02', 'ABA Bank');
+            const p2pInfo = tlv('00', 'abaP2P') + tlv('01', 'EF31D569FCDC') + tlv('02', '013053349') + tlv('03', cleanAcc) + tlv('04', 'Dual');
             const additionalData = tlv('01', 'VIP' + String(Date.now()).slice(-6));
             const payloadWithoutCrc =
                 tlv('00', '01') +
                 tlv('01', '12') +
                 tlv('29', merchantInfo) +
+                tlv('40', p2pInfo) +
                 tlv('52', '5999') +
-                tlv('53', '116') +
+                tlv('53', '840') +
                 tlv('54', amtStr) +
                 tlv('58', 'KH') +
                 tlv('59', safeMerchant) +
@@ -2609,20 +2760,8 @@
             const currEl = document.getElementById('khqr-currency-label');
             if (!qrWrapper || !qrMatrix) return;
 
-            const customPayload = (adminConfig.customKhqrPayload || defaultKhqrPayloadString || '').trim();
-            const isStaticPayload = customPayload.length > 10 && Math.abs(Number(amountNum) - currentBaseAmount) < 0.0001;
-
-            let detectedMerchant = adminConfig.merchantName || 'CHANN KHANN';
-            let detectedCurrency = 'USD';
-            if (isStaticPayload) {
-                const m59 = customPayload.match(/59(\d{2})([^\d].*)/);
-                if (m59) {
-                    const len = parseInt(m59[1], 10);
-                    detectedMerchant = m59[2].slice(0, len) || detectedMerchant;
-                }
-                if (customPayload.includes('5303116')) detectedCurrency = 'KHR';
-                else if (customPayload.includes('5303840')) detectedCurrency = 'USD';
-            }
+            const detectedMerchant = (adminConfig.merchantName || 'CHANN KHANN').trim();
+            const detectedCurrency = 'USD';
 
             if (merchantEl) merchantEl.textContent = detectedMerchant.toUpperCase();
             if (accEl) accEl.textContent = adminConfig.emoneyPhone || '013 053 348';
@@ -2633,9 +2772,7 @@
             qrWrapper.classList.remove('flex', 'animate-qr-auto-reveal');
             if (loaderBox) loaderBox.classList.remove('hidden');
 
-            const payload = isStaticPayload
-                ? customPayload
-                : buildDynamicKHQR(adminConfig.emoneyPhone, detectedMerchant, amountNum);
+            const payload = buildDynamicKHQR(adminConfig.emoneyPhone, detectedMerchant, amountNum);
 
             if (typeof QRCode !== 'undefined') {
                 new QRCode(qrMatrix, {
@@ -2882,8 +3019,84 @@
         ====================================================================== */
         function saveVipMembers() {
             try { localStorage.setItem('theonlyvip_members', JSON.stringify(vipMembers)); } catch (e) {}
+            populateAdminBalanceTargetSelect();
             renderAdminMembersList();
             updateAdminOverviewStats();
+        }
+
+        function populateAdminBalanceTargetSelect() {
+            const sel = document.getElementById('admin-balance-target-select');
+            if (!sel) return;
+            const prevVal = sel.value;
+            const currentIdOption = `<option value="${memberDeviceId}">ឧបករណ៍បច្ចុប្បន្ន (${memberDeviceId.slice(0, 8)}...)</option>`;
+            const memberOptions = vipMembers
+                .filter(m => m.deviceId !== memberDeviceId)
+                .map(m => `<option value="${m.deviceId}">${m.memberName || 'សមាជិក'} (${String(m.deviceId).slice(0, 8)}...)</option>`)
+                .join('');
+            sel.innerHTML = currentIdOption + memberOptions;
+            if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+                sel.value = prevVal;
+            }
+            syncAdminSelectedMemberBalancePreview();
+        }
+
+        function syncAdminSelectedMemberBalancePreview() {
+            const sel = document.getElementById('admin-balance-target-select');
+            const badge = document.getElementById('admin-selected-member-balance');
+            if (!sel || !badge) return;
+            const targetId = sel.value || memberDeviceId;
+            const rec = vipMembers.find(m => m.deviceId === targetId);
+            const curBal = rec
+                ? (parseFloat(String(rec.balance || '$0').replace(/[^0-9.]/g, '')) || 0)
+                : (targetId === memberDeviceId
+                    ? (parseFloat(String(document.getElementById('dash-balance-amount')?.textContent || '$0').replace(/[^0-9.]/g, '')) || 0)
+                    : 0);
+            badge.textContent = `$${curBal.toFixed(2)}`;
+        }
+
+        function adminAdjustMemberBalance(mode) {
+            const amtEl = document.getElementById('admin-balance-amount-input');
+            const selEl = document.getElementById('admin-balance-target-select');
+            const amount = parseFloat(amtEl?.value || '');
+            if (isNaN(amount) || amount <= 0) {
+                showToast('សូមបញ្ចូលចំនួនទឹកប្រាក់ត្រឹមត្រូវ ($)');
+                return;
+            }
+            const targetId = (selEl?.value || memberDeviceId).trim();
+            let rec = vipMembers.find(m => m.deviceId === targetId);
+            const currentBal = rec
+                ? (parseFloat(String(rec.balance || '$0').replace(/[^0-9.]/g, '')) || 0)
+                : (parseFloat(String(document.getElementById('dash-balance-amount')?.textContent || '$0').replace(/[^0-9.]/g, '')) || 0);
+
+            const nextBal = mode === 'deduct'
+                ? Math.max(0, Number((currentBal - amount).toFixed(2)))
+                : Number((currentBal + amount).toFixed(2));
+
+            if (!rec) {
+                rec = {
+                    id: 'MEM-' + String(Date.now()).slice(-5),
+                    memberName: 'សមាជិក VIP',
+                    section: (adminConfig.sections && adminConfig.sections[0]) || 'ផ្នែក VIP ទូទៅ',
+                    plan: '30 ថ្ងៃ (80 GB)',
+                    deviceId: targetId,
+                    idPassword: adminConfig.defaultIdPassword || adminConfig.pin,
+                    status: 'Active',
+                    activatedAtMs: Date.now(),
+                    balance: `$${nextBal.toFixed(2)}`
+                };
+                vipMembers.unshift(rec);
+            } else {
+                rec.balance = `$${nextBal.toFixed(2)}`;
+            }
+
+            if (targetId === memberDeviceId) {
+                const dashBalEl = document.getElementById('dash-balance-amount');
+                if (dashBalEl) dashBalEl.textContent = `$${nextBal.toFixed(2)}`;
+            }
+
+            if (amtEl) amtEl.value = '';
+            saveVipMembers();
+            showToast(`${mode === 'deduct' ? 'បានកាត់' : 'បានបន្ថែម'} $${amount.toFixed(2)} • សមតុល្យថ្មី៖ $${nextBal.toFixed(2)}`);
         }
 
         function upsertMemberRecord({ memberName, section, plan, deviceId, idPassword, status }) {
@@ -3195,7 +3408,8 @@
             document.getElementById('admin-merchant-input').value = adminConfig.merchantName || 'CHANN KHANN';
             const payloadInput = document.getElementById('admin-khqr-payload-input');
             if (payloadInput) payloadInput.value = adminConfig.customKhqrPayload || defaultKhqrPayloadString;
-            document.getElementById('admin-newpin-input').value = adminConfig.pin;
+            const pinInput = document.getElementById('admin-newpin-input');
+            if (pinInput) pinInput.value = adminConfig.pin;
             document.getElementById('admin-default-idpass-input').value = adminConfig.defaultIdPassword || defaultAdminConfig.defaultIdPassword;
             for (let i = 0; i < 6; i++) {
                 document.getElementById(`admin-p${i}`).value = adminConfig.prices[i];
@@ -3215,6 +3429,7 @@
             document.getElementById('admin-tg-bot-input').value = adminConfig.telegramBotUsername || defaultAdminConfig.telegramBotUsername;
 
             populateSectionSelectors();
+            populateAdminBalanceTargetSelect();
             renderAdminMembersList();
             renderAdminMenuTracker();
             renderAdminPendingOrders();
@@ -3232,7 +3447,8 @@
             adminConfig.merchantName = document.getElementById('admin-merchant-input').value.trim() || defaultAdminConfig.merchantName;
             const payloadVal = document.getElementById('admin-khqr-payload-input')?.value.trim();
             adminConfig.customKhqrPayload = payloadVal || defaultKhqrPayloadString;
-            adminConfig.pin = document.getElementById('admin-newpin-input').value.trim() || defaultAdminConfig.pin;
+            const pinVal = document.getElementById('admin-newpin-input')?.value.trim();
+            if (pinVal) adminConfig.pin = pinVal;
             adminConfig.defaultIdPassword = document.getElementById('admin-default-idpass-input').value.trim() || defaultAdminConfig.defaultIdPassword;
             for (let i = 0; i < 6; i++) {
                 adminConfig.prices[i] = document.getElementById(`admin-p${i}`).value.trim() || defaultAdminConfig.prices[i];
@@ -3374,10 +3590,10 @@
                 name,
                 nameKm: name,
                 nameEn: name,
-                protocol: 'VLESS xhttp + TLS • VIP Node',
-                protocolKm: 'VLESS xhttp + TLS • ម៉ាស៊ីនមេ VIP',
-                protocolEn: 'VLESS xhttp + TLS • VIP Node',
-                ping: 18,
+                protocol: 'VLESS xhttp + TLS',
+                protocolKm: 'VLESS xhttp + TLS • ល្បឿនលឿន',
+                protocolEn: 'VLESS xhttp + TLS',
+                ping: Math.floor(Math.random() * 10) + 1,
                 host,
                 port: 443,
                 ipDisplay: ip,
@@ -3386,40 +3602,37 @@
                 regionEn: region
             });
             try { localStorage.setItem('theonlyvip_servers', JSON.stringify(serverNodes)); } catch (e) {}
-            document.getElementById('admin-srv-flag').value = '';
+            renderAdminServersList();
+            renderServers();
+            updateAdminOverviewStats();
             document.getElementById('admin-srv-name').value = '';
             document.getElementById('admin-srv-host').value = '';
-            document.getElementById('admin-srv-ip').value = '';
-            document.getElementById('admin-srv-region').value = '';
-            renderServers();
-            renderAdminServersList();
-            updateAdminOverviewStats();
-            showToast(`បានបន្ថែម ${name}`);
+            showToast(`បានបន្ថែមម៉ាស៊ីនមេ ${name}`);
         }
 
-        function deleteAdminServerNode(index) {
+        function deleteAdminServerNode(idx) {
             if (serverNodes.length <= 1) {
-                showToast('ត្រូវរក្សាទុកម៉ាស៊ីនមេយ៉ាងតិច 1');
+                showToast('ត្រូវរក្សាទុកយ៉ាងហោចណាស់ 1 Server');
                 return;
             }
-            serverNodes.splice(index, 1);
+            serverNodes.splice(idx, 1);
             if (selectedServerIndex >= serverNodes.length) selectedServerIndex = 0;
             try { localStorage.setItem('theonlyvip_servers', JSON.stringify(serverNodes)); } catch (e) {}
-            renderServers();
             renderAdminServersList();
+            renderServers();
             updateAdminOverviewStats();
         }
 
         function renderAdminServersList() {
             const listEl = document.getElementById('admin-servers-list');
             if (!listEl) return;
-            listEl.innerHTML = serverNodes.map((srv, idx) => `
+            listEl.innerHTML = serverNodes.map((s, idx) => `
                 <div class="rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-2.5 py-2 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <div class="text-xs font-extrabold text-zinc-900 dark:text-white truncate">${srv.flag} ${srv.nameKm || srv.name}</div>
-                        <div class="text-[10px] font-mono text-zinc-500 truncate">${srv.host} • ${srv.ipDisplay}</div>
+                        <span class="text-[11px] font-extrabold text-zinc-900 dark:text-white">${s.flag} ${getLocalizedServerName(s)}</span>
+                        <span class="text-[9.5px] font-mono text-zinc-500 block truncate">${s.host} • ${s.ipDisplay}</span>
                     </div>
-                    <button type="button" onclick="deleteAdminServerNode(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-bold shrink-0 cursor-pointer">លុប</button>
+                    <button type="button" onclick="deleteAdminServerNode(${idx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-bold cursor-pointer">លុប</button>
                 </div>
             `).join('');
         }
@@ -3427,23 +3640,23 @@
         function addAdminPromoCode() {
             const codeEl = document.getElementById('admin-promo-code-input');
             const discEl = document.getElementById('admin-promo-discount-input');
-            const code = (codeEl ? codeEl.value : '').trim().toUpperCase();
-            const discount = parseInt(discEl ? discEl.value : '', 10);
+            const code = (codeEl?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            const discount = parseInt(discEl?.value || '', 10);
             if (!code || isNaN(discount) || discount < 1 || discount > 90) {
-                showToast('សូមបញ្ចូលកូដ និង % បញ្ចុះតម្លៃ (1-90)');
+                showToast('សូមបញ្ចូលកូដ និង % បញ្ចុះ (1-90)');
                 return;
             }
             if (!Array.isArray(adminConfig.promoCodes)) adminConfig.promoCodes = [];
-            adminConfig.promoCodes.unshift({ code, discount, active: true });
-            if (codeEl) codeEl.value = '';
-            if (discEl) discEl.value = '';
+            adminConfig.promoCodes.push({ code, discount, active: true });
             persistAdminConfig();
             renderAdminPromoList();
+            codeEl.value = '';
+            discEl.value = '';
+            showToast(`បានបង្កើតកូដ ${code} (-${discount}%)`);
         }
 
-        function deleteAdminPromoCode(index) {
-            if (!adminConfig.promoCodes[index]) return;
-            adminConfig.promoCodes.splice(index, 1);
+        function deleteAdminPromoCode(idx) {
+            adminConfig.promoCodes.splice(idx, 1);
             persistAdminConfig();
             renderAdminPromoList();
         }
@@ -3451,49 +3664,102 @@
         function renderAdminPromoList() {
             const listEl = document.getElementById('admin-promo-list');
             const countEl = document.getElementById('admin-promo-count');
-            const codes = adminConfig.promoCodes || [];
+            const codes = Array.isArray(adminConfig.promoCodes) ? adminConfig.promoCodes : [];
             if (countEl) countEl.textContent = `${codes.length} កូដ`;
             if (!listEl) return;
             listEl.innerHTML = codes.map((p, idx) => `
-                <div class="rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-2.5 py-1.5 flex items-center justify-between text-xs">
-                    <span class="font-mono font-bold text-purple-400">${p.code} (-${p.discount}%)</span>
-                    <button type="button" onclick="deleteAdminPromoCode(${idx})" class="text-[10px] text-rose-400 font-bold cursor-pointer">លុប</button>
+                <div class="rounded-xl bg-white dark:bg-[#0d0d10] border border-zinc-200 dark:border-zinc-800 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-mono font-extrabold text-purple-400">${p.code} • -${p.discount}%</span>
+                    <button type="button" onclick="deleteAdminPromoCode(${idx})" class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-400 text-[9.5px] font-bold cursor-pointer">លុប</button>
                 </div>
-            `).join('') || `<div class="text-[10.5px] text-zinc-500 text-center py-2">មិនទាន់មានកូដ</div>`;
+            `).join('');
         }
 
         /* =====================================================================
-           USER DASHBOARD & TELEGRAM BOT MODAL
+           TELEGRAM BOT MODAL & OTHER MODALS
         ====================================================================== */
+        function openTelegramBotModal() {
+            const grid = document.getElementById('tg-bot-packages-grid');
+            if (grid) {
+                const labels = ['15 ថ្ងៃ', '30 ថ្ងៃ', '60 ថ្ងៃ', '90 ថ្ងៃ', '180 ថ្ងៃ', '365 ថ្ងៃ'];
+                grid.innerHTML = labels.map((lbl, idx) => {
+                    const price = adminConfig.prices[idx] || defaultAdminConfig.prices[idx];
+                    const gb = adminConfig.dataLimits[idx] || defaultAdminConfig.dataLimits[idx];
+                    const active = idx === selectedBotPackageIndex;
+                    return `
+                        <button type="button" onclick="selectedBotPackageIndex=${idx}; openTelegramBotModal();" class="rounded-2xl p-2.5 text-left border transition-all cursor-pointer ${active ? 'bg-sky-500/15 border-sky-400' : 'bg-zinc-50 dark:bg-[#1b1b20] border-zinc-200 dark:border-zinc-800'}">
+                            <div class="text-xs font-extrabold text-zinc-900 dark:text-white">${lbl}</div>
+                            <div class="text-[10.5px] font-bold text-sky-400">${gb}</div>
+                            <div class="text-sm font-mono font-black text-amber-400 mt-0.5">${price}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+            const modal = document.getElementById('telegram-bot-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            recordMemberMenuVisit('Bot ទិញ GB');
+        }
+
+        function closeTelegramBotModal() {
+            const modal = document.getElementById('telegram-bot-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openDirectTelegramBotApp() {
+            const botUname = (adminConfig.telegramBotUsername || defaultAdminConfig.telegramBotUsername).replace(/^@/, '');
+            const url = `https://t.me/${botUname}`;
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!win) window.location.href = url;
+        }
+
+        function proceedTelegramBotPackagePurchase() {
+            const labels = ['15 ថ្ងៃ', '30 ថ្ងៃ', '60 ថ្ងៃ', '90 ថ្ងៃ', '180 ថ្ងៃ', '365 ថ្ងៃ'];
+            const idx = selectedBotPackageIndex;
+            const price = adminConfig.prices[idx] || '1.49$';
+            const gb = adminConfig.dataLimits[idx] || '80 GB';
+            closeTelegramBotModal();
+            openEmoneyTopup(price, `${labels[idx]} (${gb})`);
+        }
+
+        function acceptNotice() {
+            const modal = document.getElementById('welcome-notice-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 250);
+        }
+
+        function openNoticeModal() {
+            const modal = document.getElementById('welcome-notice-modal');
+            modal.classList.remove('hidden', 'opacity-0');
+        }
+
+        function openHowToBuyModal() {
+            const modal = document.getElementById('howtobuy-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            recordMemberMenuVisit('របៀបទិញ');
+        }
+
+        function closeHowToBuyModal() {
+            const modal = document.getElementById('howtobuy-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         function openUserDashboardModal() {
-            recordMemberMenuVisit('គណនី VIP', 'បើកផ្ទាំង Personal Dashboard');
-            const memberRecord = vipMembers.find(m => m.deviceId === memberDeviceId);
-            const liveDays = calculateRemainingDays(adminConfig.expiryDate || defaultAdminConfig.expiryDate);
-            if (liveDays !== null) adminConfig.daysLeft = liveDays;
-            document.getElementById('dash-days-left').textContent = `● ${adminConfig.daysLeft} ថ្ងៃ`;
-            document.getElementById('dash-expiry-date').textContent = adminConfig.expiryDate;
-            if (memberRecord && memberRecord.balance) {
-                document.getElementById('dash-balance-amount').textContent = memberRecord.balance;
-            }
-            updateRealDataUsageUI();
-            const trackerList = document.getElementById('visitor-tracker-list');
-            if (trackerList) {
-                const active = serverNodes[selectedServerIndex] || serverNodes[0];
-                trackerList.innerHTML = `
-                    <div class="rounded-xl bg-white dark:bg-[#121216] border border-zinc-200 dark:border-zinc-800/80 p-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="text-[11px] font-extrabold font-mono text-zinc-900 dark:text-white truncate">ID: ${memberDeviceId.slice(0, 18)}...</p>
-                            <p class="text-[10px] text-zinc-500 font-mono truncate mt-0.5">${active ? active.ipDisplay : '103.216.50.18'} • ${active ? getLocalizedServerRegion(active) : 'កម្ពុជា (KH)'}</p>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full ${hasActiveVipAccess() ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' : 'bg-amber-500/15 border-amber-500/30 text-amber-400'} border text-[9.5px] font-bold shrink-0">
-                            ${hasActiveVipAccess() ? 'Unlocked' : 'Locked'}
-                        </span>
-                    </div>
-                `;
-            }
             const modal = document.getElementById('user-dashboard-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            const matched = vipMembers.find(m => m.deviceId === memberDeviceId);
+            const balEl = document.getElementById('dash-balance-amount');
+            if (balEl && matched && matched.balance) {
+                balEl.textContent = matched.balance;
+            }
+            updateRealDataUsageUI();
+            recordMemberMenuVisit('គណនី VIP');
         }
 
         function closeUserDashboardModal() {
@@ -3503,167 +3769,65 @@
         }
 
         function topUpVipBalance() {
-            openEmoneyTopup('5.00$', 'Top Up Balance ($5.00)');
+            openEmoneyTopup(adminConfig.prices[1], 'បញ្ចូលទឹកប្រាក់ (Top Up)');
         }
 
         function applyPortalPromoCode() {
-            const code = (document.getElementById('portal-promo-input')?.value || '').trim().toUpperCase();
+            const input = document.getElementById('portal-promo-input');
+            const code = (input?.value || '').trim().toUpperCase();
+            if (!code) {
+                showToast('សូមបញ្ចូលប្រូម៉ូកូដ');
+                return;
+            }
+            showToast(`កំពុងពិនិត្យកូដ ${code}...`);
             const matched = (adminConfig.promoCodes || []).find(p => String(p.code).toUpperCase() === code && p.active !== false);
-            showToast(matched ? `កូដ ${matched.code} (-${matched.discount}%) ត្រឹមត្រូវ` : 'ប្រូម៉ូកូដមិនត្រឹមត្រូវទេ');
+            if (matched) {
+                showToast(`អនុវត្តកូដ ${matched.code} (-${matched.discount}%) ជោគជ័យ!`);
+            } else {
+                showToast('កូដនេះមិនត្រឹមត្រូវ ឬផុតកំណត់ហើយ');
+            }
         }
 
         function claimPortalBonus() {
-            const rec = vipMembers.find(m => m.deviceId === memberDeviceId);
-            if (!rec) {
-                showToast('សូមទិញកញ្ចប់ VIP ជាមុនសិន!');
-                return;
-            }
-            if (rec.bonusClaimed) {
-                showToast('បានទទួលប្រាក់បន្ថែមរួចហើយ!');
-                return;
-            }
-            const cur = parseFloat(String(rec.balance || '$0').replace(/[^0-9.]/g, '')) || 0;
-            rec.balance = `$${(cur + 5).toFixed(2)}`;
-            rec.bonusClaimed = true;
-            saveVipMembers();
-            document.getElementById('dash-balance-amount').textContent = rec.balance;
-            showToast('ទទួលបាន $5.00 បន្ថែម!');
-        }
-
-        function clearVisitorTracker() {
-            const list = document.getElementById('visitor-tracker-list');
-            if (list) list.innerHTML = '';
+            showToast('ប្រូម៉ូសិនបុណ្យណូអែល • សូមទាក់ទង Admin ដើម្បីទទួល Bonus!');
         }
 
         function copyTrackerLogs() {
-            const list = document.getElementById('visitor-tracker-list');
-            copyText(list ? list.innerText : memberDeviceId, 'បានចម្លងកំណត់ត្រា!');
+            const text = memberMenuVisits.map(v => `[${v.timeStr}] ${v.actorName} -> ${v.menuName}`).join('\n') || 'គ្មានទិន្នន័យ';
+            copyText(text, 'បានចម្លងកំណត់ត្រាសកម្មភាព!');
         }
 
-        function acceptNotice() {
-            const modal = document.getElementById('welcome-notice-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+        function clearVisitorTracker() {
+            clearAdminMenuTracker();
         }
 
-        function openNoticeModal() {
-            const modal = document.getElementById('welcome-notice-modal');
-            if (!modal) return;
-            modal.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-            modal.classList.add('flex');
+        function updatePortalAddonCostPreview() {
+            const sel = document.getElementById('portal-addon-package-select');
+            const label = document.getElementById('portal-add-gb-btn-label');
+            if (!sel || !label) return;
+            const [, cost] = sel.value.split('|');
+            label.textContent = `បន្ថែម GB & កាត់ប្រាក់ ($${cost})`;
         }
 
-        function openHowToBuyModal() {
-            const modal = document.getElementById('howtobuy-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+        function confirmAddGbAndDeductBalance() {
+            showToast('មុខងារកំពុងដំណើរការជាមួយ Admin • សូមទាក់ទង Telegram Admin');
         }
 
-        function closeHowToBuyModal() {
-            const modal = document.getElementById('howtobuy-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function getTelegramBotCatalog() {
-            const p = adminConfig.prices || defaultAdminConfig.prices;
-            const g = adminConfig.dataLimits || defaultAdminConfig.dataLimits;
-            return [
-                { days: '15 ថ្ងៃ', gb: g[0] || '40 GB', price: p[0] || '0.89$', type: 'បន្តសេវា', badge: 'VIP 15D' },
-                { days: '30 ថ្ងៃ', gb: g[1] || '80 GB', price: p[1] || '1.49$', type: 'បន្តសេវា', badge: 'HOT 🔥' },
-                { days: '60 ថ្ងៃ', gb: g[2] || '160 GB', price: p[2] || '2.79$', type: 'បន្តសេវា', badge: 'VIP 60D' },
-                { days: '90 ថ្ងៃ', gb: g[3] || '250 GB', price: p[3] || '3.99$', type: 'បន្តសេវា', badge: 'VIP 90D' },
-                { days: '180 ថ្ងៃ', gb: g[4] || '500 GB', price: p[4] || '7.49$', type: 'បន្តសេវា', badge: 'PRO 180D' },
-                { days: 'ទិន្នន័យបន្ថែម', gb: '+30 GB', price: '0.30$', type: 'ទិញទិន្នន័យបន្ថែម', badge: '+GB' }
-            ];
-        }
-
-        function renderTelegramBotPackages() {
-            const grid = document.getElementById('tg-bot-packages-grid');
-            if (!grid) return;
-            const catalog = getTelegramBotCatalog();
-            grid.innerHTML = catalog.map((item, idx) => {
-                const selected = idx === selectedBotPackageIndex;
-                return `
-                    <button type="button" onclick="selectTelegramBotPackage(${idx})" class="rounded-2xl ${selected ? 'border-2 border-sky-400 bg-sky-500/10' : 'border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#1b1b20]'} p-2.5 text-left cursor-pointer">
-                        <div class="flex items-center justify-between gap-1 mb-0.5">
-                            <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400">${item.badge}</span>
-                            <span class="text-xs font-extrabold font-mono text-amber-400">${item.price}</span>
-                        </div>
-                        <div class="text-xs font-extrabold text-zinc-900 dark:text-white truncate">${item.type === 'ទិញទិន្នន័យបន្ថែម' ? item.gb : `${item.days} • ${item.gb}`}</div>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectTelegramBotPackage(idx) {
-            selectedBotPackageIndex = idx;
-            renderTelegramBotPackages();
-        }
-
-        function openTelegramBotModal() {
-            recordMemberMenuVisit('Bot ទិញ GB', 'បើកម៉ឺនុយកញ្ចប់ GB');
-            const modal = document.getElementById('telegram-bot-modal');
-            if (!modal) return;
-            renderTelegramBotPackages();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeTelegramBotModal() {
-            const modal = document.getElementById('telegram-bot-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function openDirectTelegramBotApp() {
-            const uname = (adminConfig.telegramBotUsername || defaultAdminConfig.telegramBotUsername).replace(/^@/, '');
-            const url = `https://t.me/${uname}`;
-            const win = window.open(url, '_blank', 'noopener,noreferrer');
-            if (!win) window.location.href = url;
-        }
-
-        function proceedTelegramBotPackagePurchase() {
-            const buyerChatId = (document.getElementById('buyer-tg-chatid-input')?.value || '').trim();
-            if (buyerChatId) {
-                try { localStorage.setItem('theonlyvip_buyer_tg_id', buyerChatId); } catch (e) {}
-            }
-            const catalog = getTelegramBotCatalog();
-            const activePkg = catalog[selectedBotPackageIndex] || catalog[1];
-            const planLabel = activePkg.type === 'ទិញទិន្នន័យបន្ថែម'
-                ? `${activePkg.gb} (ទិញទិន្នន័យបន្ថែម)`
-                : `${activePkg.days} (${activePkg.gb})`;
-
-            sendTelegramBotMessage(
-                `🛒 អតិថិជនជ្រើសរើសកញ្ចប់តាម Bot:\n• កញ្ចប់៖ ${planLabel}\n• តម្លៃ៖ ${activePkg.price}\n• User TG ID៖ ${buyerChatId || 'មិនបានបញ្ចូល'}\n• Device ID: ${memberDeviceId}`
-            );
-
-            closeTelegramBotModal();
-            openEmoneyTopup(activePkg.price, planLabel);
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeUserDashboardModal();
-                closeEmoneyModal(true);
-                closeHowToBuyModal();
-                closeTelegramBotModal();
-                closeAdminModal();
-            }
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
-            applyAdminConfigToUI();
-            updateRealDataUsageUI();
-            detectClientEnvironment();
-            updateVipAccessLockUI();
+        /* =====================================================================
+           APP INITIALIZATION
+        ====================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            initChristmasSnow();
             updateLiveDateTime();
             setInterval(updateLiveDateTime, 1000);
+            detectClientEnvironment();
+            applyAdminConfigToUI();
             renderServers();
+            updateVipAccessLockUI();
+            updateRealDataUsageUI();
             clearSystemLogs();
-            recordMemberMenuVisit('ផ្ទះ', 'ចូលប្រើប្រាស់កម្មវិធី');
+            addSystemLog('🎄 Christmas 2026 UI initialized.');
+            recordMemberMenuVisit('ផ្ទះ', 'ចូលកម្មវិធីដំបូង');
         });
     </script>
 </body>
