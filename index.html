@@ -2093,10 +2093,15 @@
 
         async function sendTelegramBotMessage(text, targetChatId) {
             const token = assembleBotToken(adminConfig.telegramBotToken);
-            const chatId = String(targetChatId || assembleAdminChatId(adminConfig.telegramAdminUserId) || '').trim();
+            const adminChatId = String(assembleAdminChatId(adminConfig.telegramAdminUserId) || '').trim();
+            const chatId = String(targetChatId || adminChatId || '').trim();
             if (!token || !chatId) {
                 addSystemLog('Bot error: missing Bot Token or Chat ID.');
                 return { ok: false, reason: 'missing_config' };
+            }
+            if (targetChatId && adminChatId && String(targetChatId).trim() !== adminChatId) {
+                addSystemLog('Security guard: blocked sending code/bot message to non-admin chat.');
+                return { ok: false, reason: 'admin_only_guard' };
             }
             try {
                 const payload = JSON.stringify({
@@ -2120,6 +2125,37 @@
                 const errMsg = (err && err.message) || 'Network error';
                 addSystemLog(`Bot request failed: ${errMsg}`);
                 return { ok: false, reason: errMsg };
+            }
+        }
+
+        function computeAdminOnlyDeviceCode(deviceId) {
+            const cleanId = String(deviceId || '').replace(/[^A-Za-z0-9]/g, '');
+            const suffix = (cleanId.slice(-4) || '0000').toUpperCase();
+            return `VIP-${suffix}`;
+        }
+
+        function buildVipUnlockRequestMessage() {
+            const adminOnlyCode = computeAdminOnlyDeviceCode(memberDeviceId);
+            return {
+                adminOnlyCode,
+                message: `🔐 សំណើសុំកូដបើកសោ V2Box Import (ផ្ញើទៅ Admin ផ្ទាល់ • ហាមផ្ញើឱ្យសមាជិក)\n• Device ID: ${memberDeviceId}\n• កូដសម្រាប់ Admin: ${adminOnlyCode}\n(សូម Admin ផ្ញើកូដដោយផ្ទាល់ទៅសមាជិក)`
+            };
+        }
+
+        async function sendSampleVipUnlockRequestToBot() {
+            const tokenInput = document.getElementById('admin-tg-token-input')?.value.trim();
+            const chatIdInput = document.getElementById('admin-tg-chatid-input')?.value.trim();
+            if (tokenInput) adminConfig.telegramBotToken = tokenInput;
+            if (chatIdInput) adminConfig.telegramAdminUserId = chatIdInput;
+
+            const adminChatId = assembleAdminChatId(adminConfig.telegramAdminUserId);
+            const { message } = buildVipUnlockRequestMessage();
+            const result = await sendTelegramBotMessage(message, adminChatId);
+            if (result.ok) {
+                addSystemLog('Sent ID unlock code to Admin only (blocked for members).');
+                showToast('បានផ្ញើកូដ ID ទៅ Admin ផ្ទាល់ជោគជ័យ!');
+            } else {
+                showToast('មិនអាចផ្ញើទៅ Admin បានទេ • សូមចុច /start ក្នុង Bot ជាមុនសិន');
             }
         }
 
@@ -2362,15 +2398,16 @@
         }
 
         async function requestIdPasswordFromBot() {
+            const adminChatId = assembleAdminChatId(adminConfig.telegramAdminUserId);
             const { message } = buildVipUnlockRequestMessage();
 
-            addSystemLog('Requesting ID unlock password via Telegram Bot (no code exposed).');
+            addSystemLog('Sending ID unlock code strictly to Admin Chat ID (member hidden).');
 
-            const sent = await sendTelegramBotMessage(message);
+            const sent = await sendTelegramBotMessage(message, adminChatId);
             if (sent && sent.ok) {
-                showToast('បានផ្ញើសំណើបើកសោ ID ចូល Bot រួចរាល់!');
+                showToast('បានផ្ញើសំណើ និងកូដទៅ Admin ផ្ទាល់រួចរាល់!');
             } else {
-                showToast('កំពុងបើក Bot • សូមរង់ចាំ Admin ផ្ញើពាក្យសម្ងាត់');
+                showToast('កំពុងផ្ញើសំណើទៅ Admin • សូមរង់ចាំ Admin ផ្ញើកូដ');
             }
 
             const botUname = (adminConfig.telegramBotUsername || defaultAdminConfig.telegramBotUsername).replace(/^@/, '');
@@ -3308,11 +3345,13 @@
                         </div>
                         <p class="text-[10px] font-mono text-indigo-400 break-all">ID: ${m.deviceId}</p>
                         <p class="text-[10px] font-mono text-emerald-400">Pass: ${m.idPassword || adminConfig.defaultIdPassword}</p>
+                        <p class="text-[9.5px] font-mono text-amber-400">Admin Code: ${computeAdminOnlyDeviceCode(m.deviceId)}</p>
                         <div class="flex items-center justify-between gap-1.5 pt-1">
                             <select onchange="changeMemberSection(${m.originalIndex}, this.value)" class="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold max-w-[130px] truncate">
                                 ${secOptionsHtml}
                             </select>
                             <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="copyText('${computeAdminOnlyDeviceCode(m.deviceId)}', 'បានចម្លងកូដ Admin ID!')" class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold cursor-pointer">Code</button>
                                 <button type="button" onclick="copyText('${m.idPassword || adminConfig.defaultIdPassword}', 'បានចម្លងពាក្យសម្ងាត់ ID!')" class="px-2 py-1 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-[10px] font-bold cursor-pointer">Pass</button>
                                 <button type="button" onclick="toggleMemberStatus(${m.originalIndex})" class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-bold cursor-pointer">${isActive ? 'ផ្អាក' : 'បើក'}</button>
                                 <button type="button" onclick="deleteMemberDevice(${m.originalIndex})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 text-[10px] font-bold cursor-pointer">លុប</button>
